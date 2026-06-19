@@ -1,0 +1,49 @@
+@model StudentCreateDto
+@{
+    ViewData["Title"] = "Yeni Şagird";
+}
+
+<div class="mb-4">
+    <h2 class="page-header"><i class="bi bi-person-plus-fill text-success me-2"></i>Yeni Şagird Əlavə Et</h2>
+</div>
+
+<div class="row">
+    <div class="col-md-6 col-lg-5">
+        <div class="card shadow-sm form-card border-0">
+            <div class="card-body p-4">
+                <form asp-action="Create">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 mb-3"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="Name" class="form-label fw-semibold"></label>
+                        <input asp-for="Name" class="form-control" />
+                        <span asp-validation-for="Name" class="text-danger small"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Surname" class="form-label fw-semibold"></label>
+                        <input asp-for="Surname" class="form-control" />
+                        <span asp-validation-for="Surname" class="text-danger small"></span>
+                    </div>
+                    <div class="mb-4">
+                        <label asp-for="Grade" class="form-label fw-semibold"></label>
+                        <input asp-for="Grade" class="form-control" type="number" min="1" max="11" />
+                        <span asp-validation-for="Grade" class="text-danger small"></span>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-success">
+                            <i class="bi bi-check-lg me-1"></i>Saxla
+                        </button>
+                        <a asp-action="Index" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left me-1"></i>Geri
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

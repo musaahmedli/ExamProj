@@ -1,0 +1,64 @@
+@model IEnumerable<ExamResponseDto>
+@{
+    ViewData["Title"] = "İmtahanlar";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="page-header mb-0"><i class="bi bi-clipboard-check-fill text-warning me-2"></i>İmtahanlar</h2>
+    <a asp-action="Create" class="btn btn-warning">
+        <i class="bi bi-plus-lg me-1"></i>Yeni İmtahan
+    </a>
+</div>
+
+<div class="card shadow-sm table-card border-0">
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+            <thead class="table-warning">
+                <tr>
+                    <th>Dərs</th>
+                    <th>Şagird</th>
+                    <th>@Html.DisplayNameFor(m => m.ExamDate)</th>
+                    <th>@Html.DisplayNameFor(m => m.Grade)</th>
+                    <th class="text-end">Əməliyyatlar</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            <span class="badge bg-primary me-1">@item.LessonId</span>
+                            @item.LessonName
+                        </td>
+                        <td>@item.StudentFullName</td>
+                        <td>@item.ExamDate.ToString("dd.MM.yyyy")</td>
+                        <td>
+                            <span class="badge @(item.Grade >= 4 ? "bg-success" : item.Grade == 3 ? "bg-warning text-dark" : "bg-danger") fs-6">
+                                @item.Grade
+                            </span>
+                        </td>
+                        <td class="text-end">
+                            <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-info me-1">
+                                <i class="bi bi-eye"></i>
+                            </a>
+                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-warning me-1">
+                                <i class="bi bi-pencil"></i>
+                            </a>
+                            <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">
+                                <i class="bi bi-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="text-center text-muted py-5">
+        <i class="bi bi-inbox" style="font-size: 2rem;"></i>
+        <p class="mt-2">Heç bir imtahan tapılmadı.</p>
+    </div>
+}

@@ -1,0 +1,26 @@
+@model ErrorViewModel
+@{
+    ViewData["Title"] = "Xəta";
+}
+
+<h1 class="text-danger">Xəta baş verdi</h1>
+
+@if (!string.IsNullOrEmpty(Model.Message))
+{
+    <div class="alert alert-danger mt-3">
+        @Model.Message
+    </div>
+}
+else
+{
+    <p class="text-danger">Sorğu emal edilərkən xəta baş verdi.</p>
+}
+
+@if (Model.ShowRequestId)
+{
+    <p class="text-muted">
+        <strong>Request ID:</strong> <code>@Model.RequestId</code>
+    </p>
+}
+
+<a href="/" class="btn btn-primary mt-3">Ana səhifəyə qayıt</a>

@@ -1,0 +1,45 @@
+@model StudentResponseDto
+@{
+    ViewData["Title"] = "Şagirdi Sil";
+}
+
+<div class="mb-4">
+    <h2 class="page-header"><i class="bi bi-person-x-fill text-danger me-2"></i>Şagirdi Sil</h2>
+</div>
+
+<div class="row">
+    <div class="col-md-6 col-lg-5">
+        <div class="card shadow-sm border-danger border-0">
+            <div class="card-header bg-danger text-white">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                Bu şagirdi silmək istədiyinizdən əminsiniz?
+            </div>
+            <div class="card-body p-4">
+                <dl class="row mb-0">
+                    <dt class="col-sm-5 text-muted">@Html.DisplayNameFor(m => m.Id)</dt>
+                    <dd class="col-sm-7">#@Model.Id</dd>
+
+                    <dt class="col-sm-5 text-muted">@Html.DisplayNameFor(m => m.Name)</dt>
+                    <dd class="col-sm-7">@Model.Name</dd>
+
+                    <dt class="col-sm-5 text-muted">@Html.DisplayNameFor(m => m.Surname)</dt>
+                    <dd class="col-sm-7">@Model.Surname</dd>
+
+                    <dt class="col-sm-5 text-muted">@Html.DisplayNameFor(m => m.Grade)</dt>
+                    <dd class="col-sm-7"><span class="badge bg-secondary">@Model.Grade-ci sinif</span></dd>
+                </dl>
+            </div>
+            <div class="card-footer bg-white d-flex gap-2">
+                <form asp-action="Delete">
+                    <input type="hidden" asp-for="Id" />
+                    <button type="submit" class="btn btn-danger">
+                        <i class="bi bi-trash me-1"></i>Sil
+                    </button>
+                </form>
+                <a asp-action="Index" class="btn btn-outline-secondary">
+                    <i class="bi bi-x-lg me-1"></i>Ləğv Et
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

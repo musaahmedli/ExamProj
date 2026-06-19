@@ -1,0 +1,45 @@
+@model ExamResponseDto
+@{
+    ViewData["Title"] = "İmtahanın Məlumatları";
+}
+
+<div class="mb-4">
+    <h2 class="page-header"><i class="bi bi-clipboard-data text-info me-2"></i>İmtahanın Məlumatları</h2>
+</div>
+
+<div class="row">
+    <div class="col-md-6 col-lg-5">
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-4">
+                <dl class="row mb-0">
+                    <dt class="col-sm-5 text-muted">Dərs</dt>
+                    <dd class="col-sm-7">
+                        <span class="badge bg-primary me-1">@Model.LessonId</span>
+                        @Model.LessonName
+                    </dd>
+
+                    <dt class="col-sm-5 text-muted">Şagird</dt>
+                    <dd class="col-sm-7">@Model.StudentFullName</dd>
+
+                    <dt class="col-sm-5 text-muted">@Html.DisplayNameFor(m => m.ExamDate)</dt>
+                    <dd class="col-sm-7">@Model.ExamDate.ToString("dd.MM.yyyy")</dd>
+
+                    <dt class="col-sm-5 text-muted">@Html.DisplayNameFor(m => m.Grade)</dt>
+                    <dd class="col-sm-7">
+                        <span class="badge @(Model.Grade >= 4 ? "bg-success" : Model.Grade == 3 ? "bg-warning text-dark" : "bg-danger") fs-6">
+                            @Model.Grade
+                        </span>
+                    </dd>
+                </dl>
+            </div>
+            <div class="card-footer bg-white d-flex gap-2">
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">
+                    <i class="bi bi-pencil me-1"></i>Düzəliş
+                </a>
+                <a asp-action="Index" class="btn btn-outline-secondary">
+                    <i class="bi bi-arrow-left me-1"></i>Geri
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

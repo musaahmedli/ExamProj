@@ -1,0 +1,38 @@
+@model StudentResponseDto
+@{
+    ViewData["Title"] = "Şagirdin Məlumatları";
+}
+
+<div class="mb-4">
+    <h2 class="page-header"><i class="bi bi-person-lines-fill text-info me-2"></i>Şagirdin Məlumatları</h2>
+</div>
+
+<div class="row">
+    <div class="col-md-6 col-lg-5">
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-4">
+                <dl class="row mb-0">
+                    <dt class="col-sm-5 text-muted">@Html.DisplayNameFor(m => m.Id)</dt>
+                    <dd class="col-sm-7">#@Model.Id</dd>
+
+                    <dt class="col-sm-5 text-muted">@Html.DisplayNameFor(m => m.Name)</dt>
+                    <dd class="col-sm-7">@Model.Name</dd>
+
+                    <dt class="col-sm-5 text-muted">@Html.DisplayNameFor(m => m.Surname)</dt>
+                    <dd class="col-sm-7">@Model.Surname</dd>
+
+                    <dt class="col-sm-5 text-muted">@Html.DisplayNameFor(m => m.Grade)</dt>
+                    <dd class="col-sm-7"><span class="badge bg-secondary">@Model.Grade-ci sinif</span></dd>
+                </dl>
+            </div>
+            <div class="card-footer bg-white d-flex gap-2">
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">
+                    <i class="bi bi-pencil me-1"></i>Düzəliş
+                </a>
+                <a asp-action="Index" class="btn btn-outline-secondary">
+                    <i class="bi bi-arrow-left me-1"></i>Geri
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

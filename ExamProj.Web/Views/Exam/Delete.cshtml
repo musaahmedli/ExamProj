@@ -1,0 +1,52 @@
+@model ExamResponseDto
+@{
+    ViewData["Title"] = "İmtahanı Sil";
+}
+
+<div class="mb-4">
+    <h2 class="page-header"><i class="bi bi-clipboard-x text-danger me-2"></i>İmtahanı Sil</h2>
+</div>
+
+<div class="row">
+    <div class="col-md-6 col-lg-5">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-danger text-white">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                Bu imtahan qeydini silmək istədiyinizdən əminsiniz?
+            </div>
+            <div class="card-body p-4">
+                <dl class="row mb-0">
+                    <dt class="col-sm-5 text-muted">Dərs</dt>
+                    <dd class="col-sm-7">
+                        <span class="badge bg-primary me-1">@Model.LessonId</span>
+                        @Model.LessonName
+                    </dd>
+
+                    <dt class="col-sm-5 text-muted">Şagird</dt>
+                    <dd class="col-sm-7">@Model.StudentFullName</dd>
+
+                    <dt class="col-sm-5 text-muted">@Html.DisplayNameFor(m => m.ExamDate)</dt>
+                    <dd class="col-sm-7">@Model.ExamDate.ToString("dd.MM.yyyy")</dd>
+
+                    <dt class="col-sm-5 text-muted">@Html.DisplayNameFor(m => m.Grade)</dt>
+                    <dd class="col-sm-7">
+                        <span class="badge @(Model.Grade >= 4 ? "bg-success" : Model.Grade == 3 ? "bg-warning text-dark" : "bg-danger")">
+                            @Model.Grade
+                        </span>
+                    </dd>
+                </dl>
+            </div>
+            <div class="card-footer bg-white d-flex gap-2">
+                <form asp-action="Delete">
+                    <input type="hidden" asp-for="Id" />
+                    <button type="submit" class="btn btn-danger">
+                        <i class="bi bi-trash me-1"></i>Sil
+                    </button>
+                </form>
+                <a asp-action="Index" class="btn btn-outline-secondary">
+                    <i class="bi bi-x-lg me-1"></i>Ləğv Et
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

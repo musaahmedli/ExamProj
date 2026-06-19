@@ -1,0 +1,53 @@
+@{
+    ViewData["Title"] = "Ana Səhifə";
+}
+
+<div class="text-center py-4 mb-4">
+    <h1 class="display-5 fw-bold">İmtahan Proqramına Xoş Gəlmisiniz</h1>
+    <p class="lead text-muted">Orta məktəb şagirdlərinin imtahan nəticələrinin idarəetmə sistemi</p>
+</div>
+
+<div class="row justify-content-center g-4">
+    <div class="col-md-4">
+        <div class="card shadow-sm h-100 border-0">
+            <div class="card-body text-center p-4">
+                <div class="mb-3">
+                    <i class="bi bi-book-fill text-primary" style="font-size: 2.5rem;"></i>
+                </div>
+                <h5 class="card-title fw-semibold">Dərslər</h5>
+                <p class="card-text text-muted">İmtahan keçiriləcək dərslərin reqistrasiyası</p>
+                <a asp-controller="Lesson" asp-action="Index" class="btn btn-primary px-4">
+                    <i class="bi bi-arrow-right me-1"></i>Dərslərə Bax
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card shadow-sm h-100 border-0">
+            <div class="card-body text-center p-4">
+                <div class="mb-3">
+                    <i class="bi bi-people-fill text-success" style="font-size: 2.5rem;"></i>
+                </div>
+                <h5 class="card-title fw-semibold">Şagirdlər</h5>
+                <p class="card-text text-muted">Şagirdlərin reqistrasiyası və məlumatları</p>
+                <a asp-controller="Student" asp-action="Index" class="btn btn-success px-4">
+                    <i class="bi bi-arrow-right me-1"></i>Şagirdlərə Bax
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card shadow-sm h-100 border-0">
+            <div class="card-body text-center p-4">
+                <div class="mb-3">
+                    <i class="bi bi-clipboard-check-fill text-warning" style="font-size: 2.5rem;"></i>
+                </div>
+                <h5 class="card-title fw-semibold">İmtahanlar</h5>
+                <p class="card-text text-muted">İmtahan nəticələrinin qeydiyyatı</p>
+                <a asp-controller="Exam" asp-action="Index" class="btn btn-warning px-4">
+                    <i class="bi bi-arrow-right me-1"></i>İmtahanlara Bax
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,11 @@
+/Users/ahmadovmusa/Development/ExamProj/ExamProj.Domain/bin/Debug/net8.0/ExamProj.Domain.deps.json
+/Users/ahmadovmusa/Development/ExamProj/ExamProj.Domain/bin/Debug/net8.0/ExamProj.Domain.dll
+/Users/ahmadovmusa/Development/ExamProj/ExamProj.Domain/bin/Debug/net8.0/ExamProj.Domain.pdb
+/Users/ahmadovmusa/Development/ExamProj/ExamProj.Domain/obj/Debug/net8.0/ExamProj.Domain.GeneratedMSBuildEditorConfig.editorconfig
+/Users/ahmadovmusa/Development/ExamProj/ExamProj.Domain/obj/Debug/net8.0/ExamProj.Domain.AssemblyInfoInputs.cache
+/Users/ahmadovmusa/Development/ExamProj/ExamProj.Domain/obj/Debug/net8.0/ExamProj.Domain.AssemblyInfo.cs
+/Users/ahmadovmusa/Development/ExamProj/ExamProj.Domain/obj/Debug/net8.0/ExamProj.Domain.csproj.CoreCompileInputs.cache
+/Users/ahmadovmusa/Development/ExamProj/ExamProj.Domain/obj/Debug/net8.0/ExamProj.Domain.dll
+/Users/ahmadovmusa/Development/ExamProj/ExamProj.Domain/obj/Debug/net8.0/refint/ExamProj.Domain.dll
+/Users/ahmadovmusa/Development/ExamProj/ExamProj.Domain/obj/Debug/net8.0/ExamProj.Domain.pdb
+/Users/ahmadovmusa/Development/ExamProj/ExamProj.Domain/obj/Debug/net8.0/ref/ExamProj.Domain.dll
